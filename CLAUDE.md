@@ -2,12 +2,12 @@
 
 Odoo 18 Community modülü: Sovos (GİB özel entegratörü) üzerinden e-Fatura ve e-Arşiv gönderimi, gelen alış faturalarını alma, durum takibi, TİCARİFATURA kabul/red, iptal/yeniden gönderim, kur farkı faturası, PDF arşivi, VKN cache, çok şirket. Gönderim öncesi UBL-TR XSD + iş kuralı doğrulaması ve **atomik fatura numarası** rezervasyonu.
 
-- GitHub: https://github.com/SHapeloglu/l10n_tr_sovos_efatura — repo sürümü **18.0.8.0.7** (2026-10-07; gelen fatura cron + eşleme sihirbazı + pasif döviz düzeltmeleri — `odoo18-test` DB'de 18.0.8.0.7 kurulu, 2026-11-10 doğrulandı; imajın içeriği 2026-11-08 incelemesinde repoyla aynı bulundu)
+- GitHub: https://github.com/SHapeloglu/l10n_tr_sovos_efatura — repo sürümü **18.0.8.0.8** (2026-11-28; `find_mapping` joker/Türkçe harf düzeltmesi — sunucu DB ve imaj hâlâ 18.0.8.0.7; 18.0.8.0.7 = gelen fatura cron + eşleme sihirbazı + pasif döviz, 2026-10-07)
 - Mimari: `architect.md` · Görevler: `task.md` · Fikirler: `backlog.md` · Günlük: `session.md`
 
 ## 📍 Kaldığımız yer (2026-11-10)
 
-- **Modül:** repo ve imaj 18.0.8.0.7; `odoo18-test` DB'de `installed|18.0.8.0.7`. Repo testleri temiz DB'de 302 test, 0 hata (2026-11-09). `main` ve PR #6, #7, #8 birleşik.
+- **Modül:** repo ve imaj 18.0.8.0.7; `odoo18-test` DB'de `installed|18.0.8.0.7`. Repo testleri temiz DB'de 302 test, 0 hata (2026-11-09); 18.0.8.0.8 ile 303 test, 0 hata (2026-11-28, geçici DB). `main` ve PR #6, #7, #8 birleşik.
 - **⚠ Prod DB'de modül kurulu değil:** `olap_prod` → `ir_module_module` `uninstalled` (2026-11-08 ve 2026-11-10'da doğrulandı). Prod'a kurulum (`-i`) yalnızca kullanıcı onayıyla ve SOAP doğrulamasından sonra.
 - **Gerçek Sovos testi yapılmadı.** SOAP katmanı resmi örnek şemayla uyuşmuyor (ad alanı ve operasyon adları); Sovos test hesabı olmadan doğrulanamaz.
 - **Sunucu sıkılaştırma yapıldı:** conf'larda `db_name`/`dbfilter`/`list_db=False`, `http_interface=127.0.0.1`, `proxy_mode=True`, yeni `admin_passwd`; PostgreSQL 5432 4 IP'ye daraltıldı, pg_hba `hostssl`.

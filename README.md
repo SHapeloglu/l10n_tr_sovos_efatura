@@ -44,7 +44,7 @@ Bu modül, **Odoo 18 Community** üzerinde çalışan işletmelerin **Sovos** (G
 | **Odoo Sürümü** | 18.0-20260528 Community (self-hosted) |
 | **Entegratör** | Sovos — GİB Özel Entegratörü |
 | **Modül Adı** | `l10n_tr_sovos_efatura` |
-| **Modül Sürümü** | 18.0.8.0.7 — `odoo18-test` DB'de kurulu; prod DB'de (`olap_prod`) kurulu değil |
+| **Modül Sürümü** | 18.0.8.0.8 (repo) — sunucu `odoo18-test` DB'de 18.0.8.0.7 kurulu; prod DB'de (`olap_prod`) kurulu değil |
 | **Spesifikasyon** | v8.0 — Haziran 2026 |
 | **v6 → v8 Yenilikleri** | saxonche bağımlılığı kaldırıldı; XSD (lxml) + GİB iş kuralları (XPath) validasyon; schemas/ dizin yapısı güncellendi |
 
@@ -577,7 +577,7 @@ Test ortamında `x_sovos_test_mode=True` — GİB iletimi yapılmaz. VKN'ler KVK
 <div align="center">
 
 **Odoo 18 Community × Sovos e-Fatura Entegrasyon Modülü**  
-Modül sürümü 18.0.8.0.7 — 2026-11-10
+Modül sürümü 18.0.8.0.8 — 2026-11-28
 
 *Logo Tiger, Mikro, ETA ve Vega karşılaştırması + tam GİB durum kodu listesi + XSD/iş kuralı validasyon + atomik numara*
 

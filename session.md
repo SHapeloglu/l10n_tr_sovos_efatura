@@ -2,6 +2,30 @@
 
 ---
 
+## 2026-11-28
+
+**Yapılanlar:**
+- `efatura.product.mapping.find_mapping`: `=ilike` kaldırıldı. Tedarikçi kayıtları Python'da `_fold` ile karşılaştırılıyor (`%`/`_` joker değil; `I/ı/İ/i` tek harf). Yeni test: `test_find_mapping_turkish_case_and_no_wildcards` (`tests/test_incoming.py`).
+- Sürüm 18.0.8.0.8 (`__manifest__.py`); CLAUDE.md, README.md, task.md güncellendi.
+- SOAP doğrulaması (yalnızca okuma): test endpoint'inin `?wsdl`, `?singleWsdl` ve düz URL'leri WCF yardım sayfası döndürüyor; WSDL alınamadı. Örnek istemci WSDL'leri ile kod arasındaki ad alanı ve operasyon adı farkları `task.md`'de.
+
+**Kararlar / neden:**
+- `ı` ile `i` aynı sayıldı: ALL-CAPS faturalarda `I` hangisi olduğu belirsiz; eşleme tedarikçi başına az kayıt olduğundan çakışma riski kabul edildi.
+- Sunucuda `odoo18-test` ve imaj 18.0.8.0.7'de bırakıldı (`-u` ve imaj yenileme kullanıcı onayı bekliyor).
+
+**Test:** Sunucuda geçici `sovos_ci_test` DB'sinde, imajdaki `odoo18:latest` ile `docker run --rm`; modül kodu imajdan alınıp repo dosyaları üzerine yazıldı. İlk denemede yeni test bir hata verdi (test verisinde `ISIK` ASCII, `Işık` Türkçe; `ş`→`s` eşlemesi yok) — test verisi düzeltildi, kod değişmedi. Son sonuç: `l10n_tr_sovos_efatura` 303 test, 0 FAIL (302 + yeni test). Loglarda görülen hatalar testlerin bilerek ürettiği hatalardı (mock side_effect). Geçici DB ve dizin silindi.
+
+**Olay (kendi hatam):** Test konteynerlerini durdurmak için `docker kill` döngüsünde `--filter ancestor=odoo18:latest` kullandım; bu filtre `odoo18-prod`'u da kapsadı ve prod ~09:08'de SIGKILL (137) ile durdu. `docker start odoo18-prod` ile 09:21'de geri alındı; `/web/login` HTTP 200, DB `olap_prod`. Prod DB ve veri değişmedi. Bundan sonra konteyner işlemlerinde ad ile hedefleme kullanılacak.
+
+**Açık sorunlar:**
+- Sunucudaki `odoo18-test` ve imaj 18.0.8.0.7'de; `-u` ve imaj yenileme onay bekliyor.
+- Yerelde Odoo ve Docker (WSL entegrasyonu) yok.
+- Push yapılmadı; commit yalnızca yerel dalda.
+
+**Sıradaki adım:** Onayla sunucuda `odoo18-test` `-u` (18.0.8.0.8), ardından prod kararı; SOAP için Sovos test hesabı.
+
+---
+
 ## 2026-11-10
 
 **Yapılanlar:**
