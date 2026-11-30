@@ -2,6 +2,77 @@
 
 ---
 
+## 2026-11-30
+
+**Yapılanlar:**
+- CLAUDE.md test komutu gerçek akışa göre düzeltildi (`/tmp/sovos_pr` artık yok). PR #11 (`fix/find-mapping-turkish`) açıldı ve T3'e bağlandı.
+- Dağıtım (kullanıcı onayıyla): sunucuda kaynak `/opt/odoo-docker/src/custom_addons/l10n_tr_sovos_efatura` önce eski repo ile birebir aynı doğrulandı; 3 değişmiş dosya kopyalandı; `odoo18:latest` yeniden derlendi (82e956fe9962). Geri dönüş etiketi: `odoo18:pre-18.0.8.0.8` (eski imaj 776f391d2e7c, silinmedi). Yedek ve build logu: `/root/yedekler/sovos-18.0.8.0.8-202611300816/`.
+- `odoo18-test` DB `-u l10n_tr_sovos_efatura` (yeni imaj, durmuş konteyner): `installed | 18.0.8.0.8`. Konteyner yeni imajla yeniden oluşturuldu; HTTP 200.
+- Prod (`odoo18-prod`) eski imajında bırakıldı, yeniden oluşturulmadı; HTTP 200. ISG (`0e8829a3e8a4`) HTTP 200.
+
+**Kararlar / neden:**
+- Prod'a dokunulmadı: prod DB'de modül kurulu değil, SOAP doğrulanmadı.
+- `odoo18:latest` etiketi artık yeni imaja işaret ediyor: prod bir sonraki yeniden oluşturmada yeni kodu alır. Bu, prod yükseltmesi kararıyla birlikte değerlendirilmeli.
+
+**Açık sorunlar:**
+- Sovos test hesabı yok; SOAP doğrulaması ve prod kurulumu bekliyor.
+- Sunucuya SSH bu gün bir süre erişilemedi (port 22 ve 443 zaman aşımı), sonra normale döndü.
+
+**Sıradaki adım:** PR #11 incelemesi; prod için karar; Sovos test hesabı.
+
+---
+
+## 2026-11-28
+
+**Yapılanlar:**
+- `efatura.product.mapping.find_mapping`: `=ilike` kaldırıldı. Tedarikçi kayıtları Python'da `_fold` ile karşılaştırılıyor (`%`/`_` joker değil; `I/ı/İ/i` tek harf). Yeni test: `test_find_mapping_turkish_case_and_no_wildcards` (`tests/test_incoming.py`).
+- Sürüm 18.0.8.0.8 (`__manifest__.py`); CLAUDE.md, README.md, task.md güncellendi.
+- SOAP doğrulaması (yalnızca okuma): test endpoint'inin `?wsdl`, `?singleWsdl` ve düz URL'leri WCF yardım sayfası döndürüyor; WSDL alınamadı. Örnek istemci WSDL'leri ile kod arasındaki ad alanı ve operasyon adı farkları `task.md`'de.
+
+**Kararlar / neden:**
+- `ı` ile `i` aynı sayıldı: ALL-CAPS faturalarda `I` hangisi olduğu belirsiz; eşleme tedarikçi başına az kayıt olduğundan çakışma riski kabul edildi.
+- Sunucuda `odoo18-test` ve imaj 18.0.8.0.7'de bırakıldı (`-u` ve imaj yenileme kullanıcı onayı bekliyor).
+
+**Test:** Sunucuda geçici `sovos_ci_test` DB'sinde, imajdaki `odoo18:latest` ile `docker run --rm`; modül kodu imajdan alınıp repo dosyaları üzerine yazıldı. İlk denemede yeni test bir hata verdi (test verisinde `ISIK` ASCII, `Işık` Türkçe; `ş`→`s` eşlemesi yok) — test verisi düzeltildi, kod değişmedi. Son sonuç: `l10n_tr_sovos_efatura` 303 test, 0 FAIL (302 + yeni test). Loglarda görülen hatalar testlerin bilerek ürettiği hatalardı (mock side_effect). Geçici DB ve dizin silindi.
+
+**Olay (kendi hatam):** Test konteynerlerini durdurmak için `docker kill` döngüsünde `--filter ancestor=odoo18:latest` kullandım; bu filtre `odoo18-prod`'u da kapsadı ve prod ~09:08'de SIGKILL (137) ile durdu. `docker start odoo18-prod` ile 09:21'de geri alındı; `/web/login` HTTP 200, DB `olap_prod`. Prod DB ve veri değişmedi. Bundan sonra konteyner işlemlerinde ad ile hedefleme kullanılacak.
+
+**Açık sorunlar:**
+- Sunucudaki `odoo18-test` ve imaj 18.0.8.0.7'de; `-u` ve imaj yenileme onay bekliyor.
+- Yerelde Odoo ve Docker (WSL entegrasyonu) yok.
+- Push yapılmadı; commit yalnızca yerel dalda.
+
+**Sıradaki adım:** Onayla sunucuda `odoo18-test` `-u` (18.0.8.0.8), ardından prod kararı; SOAP için Sovos test hesabı.
+
+---
+
+## 2026-11-10
+
+**Yapılanlar:**
+- Sunucu salt okunur kontrol edildi (`ssh contabo`): `odoo18-test` autosleep ile durduruldu (`/opt/autosleep`, 5 dk boşta; logda 09:41, 12:57, 13:33 SLEEP kayıtları). `odoo18-prod` ve `odoo18-isg` HTTP 200. UFW varsayılanı deny; 1433/8090/8085 için kural yok; fail2ban sshd aktif, ban yok. Disk %88.
+- Alan adı eşlemesi (nginx): `odoo18-prod.olap.com.tr` → `odoo18-prod`; `odoo18-test.olap.com.tr` → `odoo18-test` (127.0.0.1:7999 üzerinden uyandırma); `isg.olap.com.tr` → `odoo18-isg-yeni`; `odoo-test.olap.com.tr` nginx'te yok.
+- `odoo18-test` DB'de modül `installed|18.0.8.0.7`; `olap_prod` `uninstalled` (değişmedi).
+- PR #8 (SOAP şema notu, yalnızca `task.md`) squash ile `main`'e birleşti.
+- `CLAUDE.md`, `task.md`, `README.md` güncellendi: `main`'deki `CLAUDE.md` 18.0.8.0.5 diyordu. PR #9 `main` ile çakıştı, yeniden base alınıp çözüldü, squash ile birleşti.
+- PR #5 (`docs/kurulum-0.7`, 2026-10-07, eski ve çakışan) kapatıldı; dal duruyor (birleşmedi).
+- Birleşmiş dallar silindi: uzak `docs/sovos-soap-analiz`, `test/gelen-fatura`, `fix/gelen-fatura-cron`, `fix/eslesme-sihirbazi-doviz`, `docs/md-guncelleme-20261110`; yerel `docs/sovos-soap-analiz`, `docs/md-guncelleme-20261110`.
+- Tüm md dosyaları gözden geçirildi: `architect.md` (dosya ve cron listesi repoyla uyumlu, değişiklik yok), `backlog.md` (roadmap dokümanı artık repoda; not düzeltildi), `session.md` (bu kayıt), `task.md`, `CLAUDE.md`, `README.md`.
+
+**Kararlar / neden:**
+- Root `claude` süreçleri (PID 1565460, 2223229, 3927474) kullanıcıya ait: dokunulmadı.
+- VNC 5901 tüm arayüzlerde dinliyor (UFW ile dışarıdan kapalı); durdurma ya da localhost'a bağlama kararı kullanıcıda, uygulanmadı.
+- `odoo18-test` autosleep ayarı değiştirilmedi; uyandırma/istisna kararı kullanıcıda.
+
+**Açık sorunlar:**
+- Gerçek Sovos testi yapılmadı; Sovos test hesabı yok, SOAP ad alanı ve operasyon adları resmi örnek şemayla uyuşmuyor.
+- Prod'a Sovos kurulumu ertelendi (test ve SOAP doğrulamasına bağlı).
+- `claude/epic-hypatia-m35jhz` dalı (2026-10-07, birleşmemiş): sahibi belirsiz, dokunulmadı.
+- Bu oturumda modül testleri yeniden çalıştırılmadı; son sonuç 2026-11-09 kaydı (302 test, 0 hata).
+
+**Sıradaki adım:** Sovos test hesabı sağlanırsa `test_connection` ve WSDL doğrulaması; VNC ve autosleep kararları.
+
+---
+
 ## 2026-11-08 / 11-09
 
 **Yapılanlar:**
@@ -35,7 +106,7 @@
 
 ---
 
-## 📍 Kaldığımız yer — 2026-10-06 sonu
+## 📍 Önceki durum — 2026-10-06 sonu (geçmiş kayıt)
 
 **Biten:** v8 repoya alındı → 18.0.8.0.5 (güvenlik + Odoo 18 uyumu + test düzeltmeleri); 229 test geçti; sunucu klasörü
 güncellendi (yedek `/opt/odoo/backups/l10n_tr_sovos_efatura_18.0.8.0.0_20261006_025643`); prod/test yeniden başlatıldı;

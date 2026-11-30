@@ -416,6 +416,18 @@ class TestProductMapping(IncomingTestCommon):
         self.assertEqual(Mapping.find_mapping(self.supplier.id, 'TONER hp 85a'), mapping)
         self.assertFalse(Mapping.find_mapping(self.supplier.id, 'Toner HP 85'))
 
+    def test_find_mapping_turkish_case_and_no_wildcards(self):
+        """I/ı/İ/i tek harf sayılır; % ve _ joker karakter değildir."""
+        mapping = self._mapping(description='Işık Kablosu 2m')
+        Mapping = self.env['efatura.product.mapping']
+        # I→ı, İ→i gibi Türkçe büyük/küçük harf çiftleri aynı kayda düşer
+        self.assertEqual(Mapping.find_mapping(self.supplier.id, 'IŞIK KABLOSU 2M'), mapping)
+        self.assertEqual(Mapping.find_mapping(self.supplier.id, 'işık kablosu 2m'), mapping)
+        self.assertFalse(Mapping.find_mapping(self.supplier.id, 'Işık%'))
+        self.assertFalse(Mapping.find_mapping(self.supplier.id, 'Işık_Kablosu 2m'))
+        self.assertFalse(Mapping.find_mapping(self.supplier.id, ''))
+        self.assertFalse(Mapping.find_mapping(False, 'Işık Kablosu 2m'))
+
     def test_increment_usage(self):
         mapping = self._mapping(usage_count=4)
         mapping.increment_usage()

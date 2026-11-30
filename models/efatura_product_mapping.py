@@ -80,8 +80,25 @@ class EFaturaProductMapping(models.Model):
 
     @api.model
     def find_mapping(self, supplier_id, description):
-        """Tedarikçi + açıklama ile eşleme ara. Returns: kayıt veya False"""
-        return self.search([
-            ('supplier_id', '=', supplier_id),
-            ('efatura_description', '=ilike', description),
-        ], limit=1)
+        """Tedarikçi + açıklama ile eşleme ara. Returns: kayıt veya boş recordset.
+
+        '=ilike' kullanılmaz: açıklamadaki % ve _ joker karakter gibi davranır
+        ve Türkçe I/ı/İ/i harfleri eşleşmez. Tedarikçinin eşleme sayısı küçük
+        olduğundan kayıtlar Python'da _fold ile karşılaştırılır (kullanım sayısı
+        çoktan aza sıralı, ilk eşleşen döner).
+        """
+        key = _fold(description)
+        if not supplier_id or not key:
+            return self.browse()
+        for rec in self.search([('supplier_id', '=', supplier_id)]):
+            if _fold(rec.efatura_description) == key:
+                return rec
+        return self.browse()
+
+
+def _fold(text):
+    """Karşılaştırma anahtarı: baştaki/sondaki boşluk kırpılır, I/ı/İ/i tek harf
+    sayılır, büyük-küçük harf duyarsızdır. Joker karakter yorumu yoktur."""
+    t = (text or '').strip()
+    t = t.replace('İ', 'i').replace('I', 'i').replace('ı', 'i')
+    return t.casefold()
