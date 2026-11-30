@@ -18,7 +18,11 @@
 - Sovos test hesabı yok; SOAP doğrulaması ve prod kurulumu bekliyor.
 - Sunucuya SSH bu gün bir süre erişilemedi (port 22 ve 443 zaman aşımı), sonra normale döndü.
 
-**Sıradaki adım:** PR #11 incelemesi; prod için karar; Sovos test hesabı.
+- PR #11 `main`'e squash ile birleşti (`1e5d50b`), kullanıcı onayıyla.
+- Prod compose (`/opt/odoo-docker/docker-compose.yml`): `odoo18-prod` imajı `odoo18:pre-18.0.8.0.8`'e sabitlendi (yedek `docker-compose.yml.yedek-202611301420`). Prod konteyneri yeniden oluşturulmadı; çalışan imaj `776f…`, HTTP 200. Böylece `odoo18:latest` değişse bile prod yanlışlıkla yeni koda geçmez.
+- Yerel ve uzak `fix/find-mapping-turkish` dalı silindi.
+
+**Sıradaki adım:** Sovos test hesabı (SOAP doğrulaması); prod kurulumu (`-i`) ve prod'un yeni imaja geçmesi bu doğrulamadan sonra, ayrı onayla.
 
 ---
 
