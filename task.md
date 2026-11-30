@@ -29,6 +29,25 @@
 - [x] (2026-11-28; PR #11, 2026-11-30 `odoo18-test`'e dağıtıldı) `efatura.product.mapping.find_mapping` artık `=ilike` yerine tedarikçi kayıtlarını Python'da `_fold` ile karşılaştırıyor: `%`/`_` joker değil; `I/ı/İ/i` tek harf sayılıyor. Yeni test: `test_find_mapping_turkish_case_and_no_wildcards`. Sürüm 18.0.8.0.8'e artırıldı (`__manifest__.py`). Sunucuda geçici DB'de test: 303 test, 0 FAIL (2026-11-28). 2026-11-30: imaj yeniden derlendi (`odoo18:latest` 82e956fe9962; geri dönüş `odoo18:pre-18.0.8.0.8`), `odoo18-test` DB `-u` ile `installed|18.0.8.0.8`, konteyner HTTP 200. Prod konteyneri eski imajda bırakıldı (prod kurulumu/yükseltmesi ayrı onay)
 - [ ] `l10n_tr_sovos_efatura.bak_20260628` yedeğinin gerekliliğini kullanıcıyla değerlendir
 
+## 🧭 Prod geçiş kontrol listesi (2026-11-30 — onay bekliyor, UYGULANMADI)
+
+Ön koşullar (hepsi sağlanmadan prod'a dokunulmaz):
+- [ ] Sovos test hesabı alındı; kimlik bilgileri `odoo18-test` şirket kaydında (koda/repoya yazılmadı)
+- [ ] `test_connection` başarılı; SOAP ad alanı ve operasyonlar gerçek WSDL'e göre doğrulandı (gerekirse düzeltme PR'ı merge edildi)
+- [ ] `odoo18-test`'te test modunda uçtan uca deneme (gönderim, durum sorgusu, gelen fatura cron) yapıldı; kullanıcı sonucu onayladı
+
+Uygulama adımları (her adım ayrı onayla):
+1. **Prod DB yedeği:** `pg_dump -Fc olap_prod` (postgres-ortak içinden) → `/root/yedekler/` altında; boyut ve disk alanı kontrol edilir (disk ~%88).
+2. **Prod imajı yeni koda:** `/opt/odoo-docker/docker-compose.yml` içinde `odoo18-prod` imajı `odoo18:pre-18.0.8.0.8` → `odoo18:latest`; `docker compose up -d --no-deps odoo18-prod` (kısa kesinti). Yedek compose dosyası önce alınır.
+3. **Modül kurulumu:** prod konteyneri durdurulur; `docker run --rm` ile `olap_prod` üzerinde `-i l10n_tr_sovos_efatura --stop-after-init --no-http` (`odoo18-test` kurulumuyla aynı desen; `--db-filter '^olap_prod$'`); ardından konteyner başlatılır.
+4. **Şirket ayarları:** `x_sovos_test_mode=True` ile başlanır; gerçek kimlik bilgileri ve VKN/posta kutusu kullanıcı onayıyla girilir.
+5. **Doğrulama:** `ir_module_module` → `installed | 18.0.8.0.8`; HTTP 200 (127.0.0.1:18076); cron loglarında hata yok.
+6. **Gerçek gönderim:** yalnızca kullanıcı onayıyla, test modu kapalı olarak; ilk fatura izlenir.
+
+Geri dönüş: compose imajı `odoo18:pre-18.0.8.0.8`'e döner ve prod konteyneri yeniden oluşturulur; modül kurulumu geri alınacaksa adım 1'deki yedekten geri yükleme yapılır.
+
+Dikkat: prod conf'larında `db_name`/`dbfilter` korunur; test servisi prod DB'yi çalıştırmamalı.
+
 ## 🚧 Devam Eden
 
 _(şu anda boş)_

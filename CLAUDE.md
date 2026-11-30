@@ -5,7 +5,7 @@ Odoo 18 Community modülü: Sovos (GİB özel entegratörü) üzerinden e-Fatura
 - GitHub: https://github.com/SHapeloglu/l10n_tr_sovos_efatura — repo sürümü **18.0.8.0.8** (2026-11-28; `find_mapping` joker/Türkçe harf düzeltmesi — odoo18-test DB ve imaj 18.0.8.0.8 (2026-11-30); prod hâlâ eski imajda; 18.0.8.0.7 = gelen fatura cron + eşleme sihirbazı + pasif döviz, 2026-10-07)
 - Mimari: `architect.md` · Görevler: `task.md` · Fikirler: `backlog.md` · Günlük: `session.md`
 
-## 📍 Kaldığımız yer (2026-11-10)
+## 📍 Kaldığımız yer (2026-11-30)
 
 - **Modül:** repo ve `odoo18-test` imajı 18.0.8.0.8 (2026-11-30 dağıtıldı); `odoo18-test` DB'de `installed|18.0.8.0.8`. Prod imajı ve DB eski (`odoo18:pre-18.0.8.0.8` geri dönüş etiketi). Repo testleri temiz DB'de 302 test, 0 hata (2026-11-09); 18.0.8.0.8 ile 303 test, 0 hata (2026-11-28, geçici DB). `main` ve PR #6, #7, #8 birleşik.
 - **⚠ Prod DB'de modül kurulu değil:** `olap_prod` → `ir_module_module` `uninstalled` (2026-11-08 ve 2026-11-10'da doğrulandı). Prod'a kurulum (`-i`) yalnızca kullanıcı onayıyla ve SOAP doğrulamasından sonra.
