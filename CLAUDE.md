@@ -2,12 +2,12 @@
 
 Odoo 18 Community modülü: Sovos (GİB özel entegratörü) üzerinden e-Fatura ve e-Arşiv gönderimi, gelen alış faturalarını alma, durum takibi, TİCARİFATURA kabul/red, iptal/yeniden gönderim, kur farkı faturası, PDF arşivi, VKN cache, çok şirket. Gönderim öncesi UBL-TR XSD + iş kuralı doğrulaması ve **atomik fatura numarası** rezervasyonu.
 
-- GitHub: https://github.com/SHapeloglu/l10n_tr_sovos_efatura — repo sürümü **18.0.8.0.8** (2026-11-28; `find_mapping` joker/Türkçe harf düzeltmesi — sunucu DB ve imaj hâlâ 18.0.8.0.7; 18.0.8.0.7 = gelen fatura cron + eşleme sihirbazı + pasif döviz, 2026-10-07)
+- GitHub: https://github.com/SHapeloglu/l10n_tr_sovos_efatura — repo sürümü **18.0.8.0.8** (2026-11-28; `find_mapping` joker/Türkçe harf düzeltmesi — odoo18-test DB ve imaj 18.0.8.0.8 (2026-11-30); prod hâlâ eski imajda; 18.0.8.0.7 = gelen fatura cron + eşleme sihirbazı + pasif döviz, 2026-10-07)
 - Mimari: `architect.md` · Görevler: `task.md` · Fikirler: `backlog.md` · Günlük: `session.md`
 
 ## 📍 Kaldığımız yer (2026-11-10)
 
-- **Modül:** repo ve imaj 18.0.8.0.7; `odoo18-test` DB'de `installed|18.0.8.0.7`. Repo testleri temiz DB'de 302 test, 0 hata (2026-11-09); 18.0.8.0.8 ile 303 test, 0 hata (2026-11-28, geçici DB). `main` ve PR #6, #7, #8 birleşik.
+- **Modül:** repo ve `odoo18-test` imajı 18.0.8.0.8 (2026-11-30 dağıtıldı); `odoo18-test` DB'de `installed|18.0.8.0.8`. Prod imajı ve DB eski (`odoo18:pre-18.0.8.0.8` geri dönüş etiketi). Repo testleri temiz DB'de 302 test, 0 hata (2026-11-09); 18.0.8.0.8 ile 303 test, 0 hata (2026-11-28, geçici DB). `main` ve PR #6, #7, #8 birleşik.
 - **⚠ Prod DB'de modül kurulu değil:** `olap_prod` → `ir_module_module` `uninstalled` (2026-11-08 ve 2026-11-10'da doğrulandı). Prod'a kurulum (`-i`) yalnızca kullanıcı onayıyla ve SOAP doğrulamasından sonra.
 - **Gerçek Sovos testi yapılmadı.** SOAP katmanı resmi örnek şemayla uyuşmuyor (ad alanı ve operasyon adları); Sovos test hesabı olmadan doğrulanamaz.
 - **Sunucu sıkılaştırma yapıldı:** conf'larda `db_name`/`dbfilter`/`list_db=False`, `http_interface=127.0.0.1`, `proxy_mode=True`, yeni `admin_passwd`; PostgreSQL 5432 4 IP'ye daraltıldı, pg_hba `hostssl`.
@@ -21,7 +21,7 @@ Odoo 18 Community modülü: Sovos (GİB özel entegratörü) üzerinden e-Fatura
 
 - Odoo **Docker** konteynerlerinde çalışıyor (systemd `odoo18-*` servisleri pasif, `/etc/odoo` yok). Tek imaj `odoo18:latest`, kaynak `/opt/odoo-docker/src/` (Dockerfile `COPY src/custom_addons` ile gömüyor). Dolayısıyla modül kodu **imaj yeniden derlenerek** (`/opt/odoo-docker`, `docker compose`) güncellenir; konteynerde `custom_addons` bind-mount yok.
 - Konteynerler: `odoo18-prod` (127.0.0.1:18076, DB `olap_prod`, conf `/opt/odoo-docker/conf/odoo18-prod.conf`), `odoo18-test` (127.0.0.1:18074, DB `odoo18-test`), `odoo18-isg` (127.0.0.1:18078). DB sunucusu: `postgres-ortak` konteyneri (127.0.0.1:5434, `db_host=postgres-ortak`). Sistem PostgreSQL 16 kullanılmıyor (veri dizini yok, unit maskelendi).
-- İmajdaki `l10n_tr_sovos_efatura` = repo (18.0.8.0.7, içerik olarak birebir aynı). Sunucudaki `/opt/odoo/custom_addons/l10n_tr_sovos_efatura` eski/yedek kopya, Odoo tarafından kullanılmıyor.
+- İmajdaki `l10n_tr_sovos_efatura` = repo (18.0.8.0.8, test imajı; prod eski imajda). Sunucudaki `/opt/odoo/custom_addons/l10n_tr_sovos_efatura` eski/yedek kopya, Odoo tarafından kullanılmıyor.
 - Prod DB (`olap_prod`): modül **`uninstalled`** (2026-11-08 ve 2026-11-10 doğrulandı). Kurulum (`-i`) yalnızca kullanıcı onayıyla.
 - `odoo18-test` autosleep (`/opt/autosleep`, 5 dk boşta → `docker stop`) tarafından durduruluyor; istek gelince `odoo18-test.olap.com.tr` üzerinden uyanır. Test öncesi konteynerin çalışıp çalışmadığına bak.
 

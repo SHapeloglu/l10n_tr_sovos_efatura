@@ -2,6 +2,26 @@
 
 ---
 
+## 2026-11-30
+
+**Yapılanlar:**
+- CLAUDE.md test komutu gerçek akışa göre düzeltildi (`/tmp/sovos_pr` artık yok). PR #11 (`fix/find-mapping-turkish`) açıldı ve T3'e bağlandı.
+- Dağıtım (kullanıcı onayıyla): sunucuda kaynak `/opt/odoo-docker/src/custom_addons/l10n_tr_sovos_efatura` önce eski repo ile birebir aynı doğrulandı; 3 değişmiş dosya kopyalandı; `odoo18:latest` yeniden derlendi (82e956fe9962). Geri dönüş etiketi: `odoo18:pre-18.0.8.0.8` (eski imaj 776f391d2e7c, silinmedi). Yedek ve build logu: `/root/yedekler/sovos-18.0.8.0.8-202611300816/`.
+- `odoo18-test` DB `-u l10n_tr_sovos_efatura` (yeni imaj, durmuş konteyner): `installed | 18.0.8.0.8`. Konteyner yeni imajla yeniden oluşturuldu; HTTP 200.
+- Prod (`odoo18-prod`) eski imajında bırakıldı, yeniden oluşturulmadı; HTTP 200. ISG (`0e8829a3e8a4`) HTTP 200.
+
+**Kararlar / neden:**
+- Prod'a dokunulmadı: prod DB'de modül kurulu değil, SOAP doğrulanmadı.
+- `odoo18:latest` etiketi artık yeni imaja işaret ediyor: prod bir sonraki yeniden oluşturmada yeni kodu alır. Bu, prod yükseltmesi kararıyla birlikte değerlendirilmeli.
+
+**Açık sorunlar:**
+- Sovos test hesabı yok; SOAP doğrulaması ve prod kurulumu bekliyor.
+- Sunucuya SSH bu gün bir süre erişilemedi (port 22 ve 443 zaman aşımı), sonra normale döndü.
+
+**Sıradaki adım:** PR #11 incelemesi; prod için karar; Sovos test hesabı.
+
+---
+
 ## 2026-11-28
 
 **Yapılanlar:**
