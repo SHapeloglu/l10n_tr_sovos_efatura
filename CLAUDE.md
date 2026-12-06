@@ -24,6 +24,8 @@ Odoo 18 Community modülü: Sovos (GİB özel entegratörü) üzerinden e-Fatura
 - İmajdaki `l10n_tr_sovos_efatura` = repo (18.0.8.0.8, test imajı; prod eski imajda). Sunucudaki `/opt/odoo/custom_addons/l10n_tr_sovos_efatura` eski/yedek kopya, Odoo tarafından kullanılmıyor.
 - Prod DB (`olap_prod`): modül **`uninstalled`** (2026-11-08 ve 2026-11-10 doğrulandı). Kurulum (`-i`) yalnızca kullanıcı onayıyla.
 - `odoo18-test` autosleep (`/opt/autosleep`, 5 dk boşta → `docker stop`) tarafından durduruluyor; istek gelince `odoo18-test.olap.com.tr` üzerinden uyanır. Test öncesi konteynerin çalışıp çalışmadığına bak.
+- Sunucu genelindeki Odoo işleri (servisler, ISG, wa_erp_bot …) `/root/odoo.md`'de takip ediliyor.
+- `odoo` kullanıcısı root'a ait bir dizine `--logfile` yazamaz; log'u `odoo`'nun yazabildiği bir yere ver ya da servis log'una bak (`/var/log/odoo/`, saatler UTC).
 
 ## ⚠️ Eski sunucu notları (systemd dönemi — 2026-10-06)
 
