@@ -509,7 +509,7 @@ Onay → status='cancelled' — sorumluluk kullanıcıya ait
 
 Test ortamında `x_sovos_test_mode=True` — GİB iletimi yapılmaz. VKN'ler KVKK kapsamında anonimleştirilmeli.
 
-**Otomatik testler (durum: 2026-11-09):** `tests/` altında 302 test; temiz bir veritabanında `--test-tags /l10n_tr_sovos_efatura` ile 0 hata.
+**Otomatik testler (durum: 2026-11-28):** `tests/` altında 303 test; geçici bir veritabanında `--test-tags /l10n_tr_sovos_efatura` ile 0 hata (2026-11-28).
 
 **Henüz yapılmayanlar:** Gerçek Sovos servisine karşı test yapılmadı. SOAP ad alanı ve operasyon adları resmi örnek şemayla uyuşmuyor; Sovos test hesabıyla WSDL alınarak doğrulanmalı. Prod'da ilk gerçek gönderim henüz yapılmadı.
 
