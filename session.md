@@ -2,6 +2,31 @@
 
 ---
 
+## 2026-12-17 — Md denetimi ve dal/imaj temizliği (7–17 Aralık)
+
+**Yapılanlar (7 Aralık):**
+- PR #14 (`docs/sunucu-notlari-20261206`): CLAUDE.md'ye `/root/odoo.md` ve `--logfile` notu. Birleşti (`75bc816`).
+- PR #15 (`docs/earsiv-test-host`): task.md'ye e-Arşiv test adresi notu (`earsiv-test.fitbulut.com` DNS'te çözülmüyor). Birleşti (`313e560`).
+- `sovos-h1` worktree'sinin commit edilmemiş değişiklikleri (`services/ubl_builder.py`, `tests/test_ubl_validator.py`, 61 satır diff) `~/yedekler/sovos-worktrees-20261207/` altına yedeklendi (diff ve tam `tar.gz`). Worktree kaldırıldı; yerel `fix/ticarifatura-vkn` (`3f035b9`) silindi. Değişikliklerin sahibi belirsizdi.
+- `analiz/A` ve `analiz/B` worktree'leri ve yerel dalları (temiz, `3f035b9`) silindi.
+- Sunucu: `odoo18:pre-docsync-20261111` (`0e8829a3e8a4`) etiketi silindi. Hiçbir konteyner kullanmıyordu, compose'da referansı yoktu. Silinen imaj geri alınamaz. Sunucudaki `/opt/odoo-docker/session.md` güncellendi (önceki hâli `session.md.yedek-20261207`).
+
+**Yapılanlar (13 Aralık):**
+- PR #16: CLAUDE.md ve task.md'deki "7 sertifika süresi dolmuş" notu düzeltildi. Süresi dolmuş sertifika yok (31 sertifika); `certbot.timer` etkin.
+- Uzak dallar silindi: `claude/epic-hypatia-m35jhz` (`0dec707`, 7 commit; gelen fatura cron'unu geri alan bir `Revert` içeriyordu) ve `docs/kurulum-0.7` (`3f035b9`). Açık PR yoktu.
+
+**Yapılanlar (17 Aralık):**
+- Md dosyaları kod ve sunucu durumuyla karşılaştırıldı: sürüm, `olap_prod` `uninstalled`, `odoo18-test` `installed 18.0.8.0.8`, dosya ve sembol varlığı, cron tablosu, 12 test dosyası. Uyumsuz olanlar: CLAUDE.md başlık ve doğrulama tarihleri, "tek imaj" ifadesi (ISG ayrı imaj: `odoo18:isg-18.0.1.2.8`), task.md doğrulama tarihi, README test durumu (303 test, 2026-11-28).
+
+**Açık:**
+- Sovos test hesabı ve güncel WSDL. Talebin gönderilip gönderilmediği bilinmiyor.
+- `erpopenpy` ve `nexmeet.powerbiegitimi.com` için A kaydı (`erpopenpy` 4 Ocak 2027'de bitiyor).
+- `powerbiegitimi.com` ve `izmirbarkod.net.tr` 178.210.171.99'a çözülüyor; yönlendirme ya da yenileme yeri kararı bekleniyor.
+- VNC 5901 kararı.
+- `isg.powerbi.com.tr` 31 Aralık 2026'da bitiyor; otomatik yenileme beklenir, henüz doğrulanmadı.
+
+---
+
 ## 2026-11-30
 
 **Yapılanlar:**
@@ -58,7 +83,7 @@
 - `odoo18-test` DB'de modül `installed|18.0.8.0.7`; `olap_prod` `uninstalled` (değişmedi).
 - PR #8 (SOAP şema notu, yalnızca `task.md`) squash ile `main`'e birleşti.
 - `CLAUDE.md`, `task.md`, `README.md` güncellendi: `main`'deki `CLAUDE.md` 18.0.8.0.5 diyordu. PR #9 `main` ile çakıştı, yeniden base alınıp çözüldü, squash ile birleşti.
-- PR #5 (`docs/kurulum-0.7`, 2026-10-07, eski ve çakışan) kapatıldı; dal duruyor (birleşmedi).
+- PR #5 (`docs/kurulum-0.7`, 2026-10-07, eski ve çakışan) kapatıldı; dal birleşmedi (uzak dal 2026-12-13'te silindi).
 - Birleşmiş dallar silindi: uzak `docs/sovos-soap-analiz`, `test/gelen-fatura`, `fix/gelen-fatura-cron`, `fix/eslesme-sihirbazi-doviz`, `docs/md-guncelleme-20261110`; yerel `docs/sovos-soap-analiz`, `docs/md-guncelleme-20261110`.
 - Tüm md dosyaları gözden geçirildi: `architect.md` (dosya ve cron listesi repoyla uyumlu, değişiklik yok), `backlog.md` (roadmap dokümanı artık repoda; not düzeltildi), `session.md` (bu kayıt), `task.md`, `CLAUDE.md`, `README.md`.
 
@@ -70,7 +95,7 @@
 **Açık sorunlar:**
 - Gerçek Sovos testi yapılmadı; Sovos test hesabı yok, SOAP ad alanı ve operasyon adları resmi örnek şemayla uyuşmuyor.
 - Prod'a Sovos kurulumu ertelendi (test ve SOAP doğrulamasına bağlı).
-- `claude/epic-hypatia-m35jhz` dalı (2026-10-07, birleşmemiş): sahibi belirsiz, dokunulmadı.
+- `claude/epic-hypatia-m35jhz` dalı (2026-10-07, birleşmemiş): sahibi belirsiz, o zaman dokunulmadı. 2026-12-13'te silindi (SHA `0dec707`).
 - Bu oturumda modül testleri yeniden çalıştırılmadı; son sonuç 2026-11-09 kaydı (302 test, 0 hata).
 
 **Sıradaki adım:** Sovos test hesabı sağlanırsa `test_connection` ve WSDL doğrulaması; VNC ve autosleep kararları.
