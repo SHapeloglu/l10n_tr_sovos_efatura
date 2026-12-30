@@ -2,11 +2,11 @@
 
 ## 🔜 Sıradaki
 
-- [ ] **DNS + SSL sertifika yenileme (sunucu, modül dışı)** — 2026-12-13 durumu: süresi dolmuş sertifika YOK (31 sertifika, en yakını `isg.powerbi.com.tr` 31 Aralık 2026). `certbot.timer` etkin; bitişe 30 gün kala kendiliğinden yeniler. Kalan sorunlar: `erpopenpy.powerbiegitimi.com` ve `nexmeet.powerbiegitimi.com` için A kaydı yok (erpopenpy 4 Ocak'ta bitiyor, yenileme penceresinde); `powerbiegitimi.com`, `www.powerbiegitimi.com`, `izmirbarkod.net.tr`, `www.izmirbarkod.net.tr` 178.210.171.99'a çözülüyor, bu sunucuya değil (yenileme bu sunucudan başarısız olur). `odoo18-prod` ve `odoo18-test` 95.111.242.96'ya çözülüyor.
+- [ ] **DNS + SSL sertifika yenileme (sunucu, modül dışı)** — 2026-12-13 durumu: süresi dolmuş sertifika YOK (31 sertifika, 2026-12-30 kontrolü: `isg.powerbi.com.tr` 2027-03-11'e kadar geçerli, yenilenmiş). `certbot.timer` etkin; bitişe 30 gün kala kendiliğinden yeniler. Kalan sorunlar: `erpopenpy.powerbiegitimi.com` (2027-01-04'te bitiyor, DNS çözülmüyor; A kaydı eklenmezse yenilenmez — ÖNCELİKLİ) ve `nexmeet.powerbiegitimi.com` için A kaydı yok; `powerbiegitimi.com`, `www.powerbiegitimi.com`, `izmirbarkod.net.tr`, `www.izmirbarkod.net.tr` 178.210.171.99'a çözülüyor, bu sunucuya değil (yenileme bu sunucudan başarısız olur). `odoo18-prod` ve `odoo18-test` 95.111.242.96'ya çözülüyor.
   - [ ] Hangi alt alan adlarının hâlâ kullanıldığına karar ver (özellikle eski `odoo-test.olap.com.tr`)
   - [ ] **mirahosting** paneli (`olap.com.tr`): A kaydı `odoo18-prod` → 95.111.242.96, `odoo18-test` → 95.111.242.96
   - [ ] **Wix** paneli (`dehateknikservis.com`, Domains → DNS Records → A): `api`, `fretflow` → 95.111.242.96
-  - [ ] **webdehasi** paneli (`powerbiegitimi.com`): `erpopenpy`, `nexmeet` → 95.111.242.96
+  - [ ] **webdehasi** paneli (`powerbiegitimi.com`): `erpopenpy` (ÖNCELİKLİ, 2027-01-04'ten önce), `nexmeet` → 95.111.242.96. Alan adı kullanılmıyorsa `erpopenpy` sertifikasını kaldırmak için onay ver.
   - [ ] Yayılımı doğrula — her satırda 95.111.242.96 görünmeli (görünmeden certbot çalıştırma; Let's Encrypt saatte 5 başarısız doğrulama sınırı):
         `for d in odoo18-prod.olap.com.tr odoo18-test.olap.com.tr api.dehateknikservis.com fretflow.dehateknikservis.com erpopenpy.powerbiegitimi.com nexmeet.powerbiegitimi.com; do printf "%-34s %s\n" $d "$(dig +short A $d @8.8.8.8)"; done`
   - [ ] Sertifikaları yenile: `certbot renew && systemctl reload nginx && certbot certificates | grep -E "Certificate Name|Expiry"`
