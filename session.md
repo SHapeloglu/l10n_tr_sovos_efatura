@@ -11,7 +11,7 @@
 
 **Açık kalan:**
 - Docker imajı `odoo18:latest` içindeki beş md hâlâ eski (10 Kasım). İmaj yeniden derlenmedi; bir sonraki kod derlemesiyle güncellenecek.
-- `erpopenpy.powerbiegitimi.com` DNS'te çözülmüyor; sertifika 2027-01-04'te bitiyor. Kayıt eklenmezse yenilenmez.
+- `erpopenpy.powerbiegitimi.com` DNS'te çözülmüyor; sertifika 2027-01-04'te bitiyor. Kayıt eklenmezse yenilenmez. Yapılacak: webdehasi panelinde A kaydı → 95.111.242.96 (kullanıcıda, 4 Ocak 2027'den önce). Alan adı kullanılmıyorsa sertifikanın kaldırılması kullanıcı onayına bağlı.
 - `isg.powerbi.com.tr` sertifikası 2027-03-11'e kadar geçerli (2026-12-30 kontrolü); önceki "31 Aralık" notu yanlıştı.
 
 ---
