@@ -2,6 +2,20 @@
 
 ---
 
+## 2026-12-30 — md dosyalarının sunucu eşitlemesi
+
+**Yapılanlar:**
+- GitHub `main` (`ffc1f39`) ile sunucudaki md kopyaları karşılaştırıldı. Hem `/opt/odoo-docker/src/custom_addons/l10n_tr_sovos_efatura/` (imaj kaynağı) hem `/opt/odoo/custom_addons/l10n_tr_sovos_efatura/` (kullanılmayan eski kopya) 10 Kasım tarihli md'leri taşıyordu.
+- Beş dosya (`CLAUDE.md`, `README.md`, `backlog.md`, `session.md`, `task.md`) her iki kopyada da `ffc1f39` sürümüyle değiştirildi. Önceki hâller `/opt/odoo/backups/md-src-sync-20261230/` ve `/opt/odoo/backups/md-eski-kopya-sync-20261230/` altında yedeklendi. `architect.md` ve `dokumanlar/` zaten aynıydı.
+- Hash doğrulaması: iki sunucu kopyası da GitHub ile birebir aynı.
+
+**Açık kalan:**
+- Docker imajı `odoo18:latest` içindeki beş md hâlâ eski (10 Kasım). İmaj yeniden derlenmedi; bir sonraki kod derlemesiyle güncellenecek.
+- `erpopenpy.powerbiegitimi.com` DNS'te çözülmüyor; sertifika 2027-01-04'te bitiyor. Kayıt eklenmezse yenilenmez.
+- `isg.powerbi.com.tr` sertifikası 2027-03-11'e kadar geçerli (2026-12-30 kontrolü); önceki "31 Aralık" notu yanlıştı.
+
+---
+
 ## 2026-12-17 — Md denetimi ve dal/imaj temizliği (7–17 Aralık)
 
 **Yapılanlar (7 Aralık):**
